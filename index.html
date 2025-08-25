@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Engine Arcade - Create Games With Just a Prompt</title>
+    <meta name="description" content="Type a prompt, get a playable game instantly. No coding required.">
+    <meta name="author" content="Engine Arcade">
+    <meta property="og:image" content="/og-image.png">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="min-h-screen flex flex-col overflow-hidden bg-arcade-dark">
+        <div class="flex-1 container mx-auto px-4 py-8 max-w-6xl">
+            <!-- Header -->
+            <header class="py-8 opacity-0 fade-in" id="header">
+                <h1 class="font-bold text-white text-3xl md:text-4xl tracking-widest text-center arcade-font">
+                    ENGINE ARCADE
+                </h1>
+            </header>
+            
+            <!-- Hero Section -->
+            <div class="mt-16 mb-12 text-center opacity-0 fade-in delay-100" id="hero">
+                <h2 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
+                    <span class="gradient-text">Create Games With Just a Prompt</span>
+                </h2>
+                <p class="text-lg text-gray-300 max-w-2xl mx-auto">
+                    Type a prompt, get a playable game instantly. No coding required.
+                </p>
+            </div>
+            
+            <!-- Terminal -->
+            <div class="terminal max-w-2xl mx-auto my-6 opacity-0 fade-in delay-200" id="terminal">
+                <div class="terminal-header">
+                    <div class="terminal-button close-button"></div>
+                    <div class="terminal-button minimize-button"></div>
+                    <div class="terminal-button maximize-button"></div>
+                    <div class="ml-auto text-xs text-gray-400">engine-arcade-terminal</div>
+                </div>
+                <div class="terminal-content text-sm md:text-base text-green-400 font-mono mt-2 h-40 overflow-hidden" id="terminal-text">
+                    <span class="cursor" id="cursor"></span>
+                </div>
+            </div>
+            
+            <!-- Email Form -->
+            <div class="w-full max-w-md mx-auto mt-8 opacity-0 fade-in delay-300" id="email-form">
+                <h2 class="text-xl md:text-2xl font-semibold mb-4 text-center text-white">Get Early Access</h2>
+                
+                <form class="flex flex-col space-y-2" id="waitlist-form">
+                    <input
+                        type="email"
+                        id="email-input"
+                        placeholder="Enter your email"
+                        class="px-4 py-3 rounded-md bg-arcade-gray/50 text-white border border-gray-700 focus:outline-none focus:ring-2 focus:ring-arcade-purple transition-all"
+                        required
+                    />
+                    
+                    <button 
+                        type="submit" 
+                        class="flex items-center justify-center py-3 px-4 bg-arcade-purple hover:bg-opacity-90 text-white rounded-md transition-all duration-300 disabled:opacity-70"
+                        id="submit-btn"
+                    >
+                        <span>Join the Waitlist</span>
+                        <svg class="ml-2 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                        </svg>
+                    </button>
+                </form>
+            </div>
+            
+            <!-- Feature Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto mt-16 mb-16">
+                <div class="feature-card bg-arcade-terminal border border-gray-800 rounded-xl p-6 flex flex-col items-center text-center opacity-0 slide-up delay-100">
+                    <div class="w-12 h-12 flex items-center justify-center text-arcade-purple mb-4">
+                        <svg width="28" height="28" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-2 text-white">Chat to Create</h3>
+                    <p class="text-sm text-gray-400">Simply describe your game idea in natural language and watch it come to life</p>
+                </div>
+                
+                <div class="feature-card bg-arcade-terminal border border-gray-800 rounded-xl p-6 flex flex-col items-center text-center opacity-0 slide-up delay-300">
+                    <div class="w-12 h-12 flex items-center justify-center text-arcade-purple mb-4">
+                        <svg width="28" height="28" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-2 text-white">No Coding Required</h3>
+                    <p class="text-sm text-gray-400">Create complex games without writing a single line of code</p>
+                </div>
+                
+                <div class="feature-card bg-arcade-terminal border border-gray-800 rounded-xl p-6 flex flex-col items-center text-center opacity-0 slide-up delay-500">
+                    <div class="w-12 h-12 flex items-center justify-center text-arcade-purple mb-4">
+                        <svg width="28" height="28" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h1m4 0h1m-6 4h.01M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-2 text-white">Instantly Playable</h3>
+                    <p class="text-sm text-gray-400">Get a working game in seconds that you can play and share immediately</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <footer class="py-6 border-t border-gray-800 text-center text-sm text-gray-500">
+            <p>© 2025 Engine Arcade. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <!-- Toast notification -->
+    <div id="toast" class="toast hidden">
+        <div class="toast-content">
+            <div class="toast-title" id="toast-title"></div>
+            <div class="toast-description" id="toast-description"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
